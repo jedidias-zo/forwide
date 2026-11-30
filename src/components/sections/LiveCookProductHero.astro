@@ -23,12 +23,12 @@ const { title = t("Productos"), icon = livecookIcon, image = kitchenImage, image
 	aria-labelledby="livecook-product-title"
 >
 	<div class="px-[var(--frame-inset)]">
-	<div class="flex items-center justify-between gap-4 border-x border-foreground px-[clamp(1rem,1.25vw,1.25rem)] py-[clamp(2rem,3vw,3rem)]">
+	<div class="flex items-center gap-6 border-x border-foreground px-[clamp(1rem,1.25vw,1.25rem)] py-[clamp(2rem,3vw,3rem)]">
 		<h1 id="livecook-product-title" class="heading-h1 min-w-0 text-[clamp(1.5rem,6vw,6rem)]" data-reveal-fade>
 			<slot name="title">{title}</slot>
 		</h1>
 		<div class="shrink-0" data-reveal-fade>
-			<LottieLogo fallback={icon} class="w-[clamp(3rem,8vw,7rem)]" />
+			<LottieLogo fallback={icon} class="w-[clamp(3.5rem,9vw,8rem)]" />
 		</div>
 	</div>
 	</div>
