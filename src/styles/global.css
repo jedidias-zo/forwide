@@ -522,6 +522,9 @@
 		.livecook-product-label {
 			font-size: clamp(1.25rem, 1.8vw, 1.75rem);
 		}
+		.heading-h1{
+			display: flex;
+		}
 	}
 }
 

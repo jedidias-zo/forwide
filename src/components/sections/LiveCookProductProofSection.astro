@@ -14,14 +14,13 @@ import assetTechnology from "../../assets/livecook-product-page/section_layers/a
 	data-dark-frame-section
 >
 	<div class="border-x border-surface-dark-foreground">
-		<div class="relative min-h-[clamp(40rem,78vw,50rem)] overflow-hidden px-[clamp(1rem,1.25vw,1.25rem)] py-header">
-			<div class="relative z-10 max-w-[68rem]">
+		<div class="relative grid items-center gap-8 overflow-hidden px-[clamp(1rem,1.25vw,1.25rem)] pt-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)] lg:gap-12">
+			<div class="relative z-10 min-w-0 pb-[clamp(2rem,4vw,4rem)]">
 				<h2
 					id="livecook-proof-title"
 					class="heading-h2 max-w-[73rem]"
 					data-livecook-proof-reveal-text
-				>
-					<span class="text-white"><slot name="brand">LiveCook</slot></span><slot name="text-0">{t(" es el primer caso activo donde Forwide prueba cómo construye.")}</slot>
+				><slot name="text-0">{t(" es el primer caso activo donde Forwide prueba cómo construye.")}</slot>
 				</h2>
 
 				<div class="mt-[clamp(2rem,4vw,3.75rem)] max-w-[50rem] space-y-[clamp(1.25rem,2vw,1.75rem)] paragraph text-white">
@@ -32,7 +31,7 @@ import assetTechnology from "../../assets/livecook-product-page/section_layers/a
 			</div>
 
 			<figure
-				class="pointer-events-none absolute bottom-0 right-[clamp(1rem,7vw,7rem)] z-0 w-[min(30vw,24rem)] min-w-[12rem]"
+				class="pointer-events-none relative z-0 w-full max-w-[24rem] self-end justify-self-end"
 				data-livecook-proof-target
 				data-reveal-scroll-fade
 			>

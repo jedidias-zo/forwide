@@ -2,6 +2,8 @@
 import { createTranslator, getLocale } from "../../i18n";
 import type { ImageMetadata } from "astro";
 import CtaButton from "../ui/CtaButton.astro";
+import LottieLogo from "../ui/LottieLogo.astro";
+import livecookIcon from "../../assets/livecook-product-page/livecook-icon.png";
 import phoneImage from "../../assets/livecook-product-page/livecook-hero-phone.png";
 import waves from "../../assets/livecook-product-page/waves-hero.svg";
 
@@ -35,16 +37,9 @@ const {
 >
 	<div class="border-x border-foreground">
 
-		<div class="border-b border-foreground/20 px-[clamp(1rem,1.25vw,1.25rem)] pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(3rem,6vw,6rem)]" data-reveal-scroll-fade>
-			<p class="eyebrow mb-6"><slot name="products-label">[ Nuestros productos ]</slot></p>
-			<div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-[clamp(2.5rem,5vw,5rem)]">
-				<h2 class="heading-h3 max-w-[26rem]"><slot name="products-title">Distintos universos. Un mismo origen.</slot></h2>
-				<p class="paragraph max-w-[40rem]"><slot name="products-body" /></p>
-			</div>
-		</div>
-
 		<div class="grid items-end gap-[clamp(2.5rem,5vw,5rem)] px-[clamp(1rem,1.25vw,1.25rem)] pt-[clamp(3rem,6vw,6rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-			<figure class="relative isolate order-2 mx-auto w-full max-w-[33rem] self-end overflow-hidden pl-[3%] pr-[24%] pt-[clamp(4rem,7vw,7rem)] lg:order-1" data-reveal-scroll-fade>
+			<figure class="relative isolate order-2 mx-auto w-full max-w-[33rem] self-end overflow-hidden pl-[3%] pr-[24%] pt-6 lg:order-1" data-reveal-scroll-fade>
+				<LottieLogo fallback={livecookIcon} class="relative z-10 mx-auto mb-8 w-[clamp(4.5rem,7vw,7rem)]" />
 				<img
 					src={waves.src}
 					alt=""

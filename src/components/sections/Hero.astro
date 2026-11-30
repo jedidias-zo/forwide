@@ -5,22 +5,14 @@ const t = createTranslator(getLocale(Astro.url.pathname));
 import HeroBackgroundManager from '../reactbits/HeroBackgroundManager.jsx';
 import ForwideLogo from '../brand/ForwideLogo.astro';
 
-type HeadlineSegment = {
-	text: string;
-	muted?: boolean;
-};
-
 type Props = {
 	intro?: string;
-	headlineLines?: HeadlineSegment[][];
+	headline?: string;
 };
 
 const {
 	intro = t("Forwide es la estructura desde la que nacen productos digitales presentes y futuros. LiveCook es el primer caso activo: una prueba real para validar tecnología, operación y modelo antes de abrir nuevos verticales con más criterio y menos improvisación."),
-	headlineLines = [
-		[{ text: t("Convertimos oportunidades ") }],
-		[{ text: t("digitales en ") }, { text: t("productos reales."), muted: true }],
-	],
+	headline = `${t("CREAMOS TECNOLOGÍA.")} ${t("CONSTRUIMOS OPORTUNIDADES.")}`,
 } = Astro.props;
 ---
 
@@ -53,20 +45,14 @@ const {
 
 		<h1
 			id="hero-title"
-			class="heading-h1 min-w-0 max-w-full [overflow-wrap:anywhere]"
+			class="heading-h1 block min-w-0 max-w-full text-foreground"
 		>
-			{
-				headlineLines.map((line, lineIndex) => (
-					<span class="relative block overflow-hidden" data-reveal-heading-line>
-						<span class="block" data-reveal-heading-text>
-							{line.map((segment, segmentIndex) => (
-								<span class:list={[segment.muted && "text-foreground/50"]}>{lineIndex === 0 && segmentIndex === 0 ? (<slot name="headline-0-0">{segment.text}</slot>) : lineIndex === 1 && segmentIndex === 0 ? (<slot name="headline-1-0">{segment.text}</slot>) : lineIndex === 1 && segmentIndex === 1 ? (<slot name="headline-1-1">{segment.text}</slot>) : (<>{segment.text}</>)}</span>
-							))}
-						</span>
-						<span class="pointer-events-none absolute inset-0 z-10 block bg-reveal-bar" data-reveal-heading-bar aria-hidden="true" />
-					</span>
-				))
-			}
+			<span class="relative block overflow-hidden" data-reveal-heading-line>
+				<span class="block" data-reveal-heading-text>
+					<slot name="headline">{headline}</slot>
+				</span>
+				<span class="pointer-events-none absolute inset-0 z-10 block bg-reveal-bar" data-reveal-heading-bar aria-hidden="true" />
+			</span>
 		</h1>
 	</div>
 </section>
