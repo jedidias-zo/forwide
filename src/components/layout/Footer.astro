@@ -13,11 +13,9 @@ import ForwideLogo from "../brand/ForwideLogo.astro";
 	class="relative bg-surface-soft px-[var(--frame-inset)] text-foreground"
 	aria-label="Footer"
 >
-	<div class="pointer-events-none absolute inset-y-0 left-[var(--frame-inset)] z-[61] w-px bg-foreground" aria-hidden="true"></div>
-	<div class="pointer-events-none absolute inset-y-0 right-[var(--frame-inset)] z-[61] w-px bg-foreground" aria-hidden="true"></div>
 	<div class="absolute inset-x-0 top-0 h-px bg-foreground" aria-hidden="true"></div>
 
-	<div class="border-x border-foreground">
+	<div>
 		<div class="border-b border-foreground px-[clamp(1rem,1.6vw,1.5rem)] py-[clamp(2rem,4vw,4rem)]">
 			<a href={localisePath("/", locale)} aria-label="Forwide home" class="footer-logo mx-auto block w-[90%]">
 				<ForwideLogo class="h-auto w-full" />
@@ -75,6 +73,32 @@ import ForwideLogo from "../brand/ForwideLogo.astro";
 		</div>
 	</div>
 </footer>
+
+<script>
+	const footer = document.querySelector<HTMLElement>("footer#contacto");
+	if (footer) {
+		let frame = 0;
+		const syncFooterFrame = () => {
+			frame = 0;
+			const top = Math.max(0, Math.min(window.innerHeight, footer.getBoundingClientRect().top));
+			document.documentElement.style.setProperty("--footer-frame-top", `${top}px`);
+		};
+		const scheduleSync = () => {
+			if (!frame) frame = requestAnimationFrame(syncFooterFrame);
+		};
+		syncFooterFrame();
+		window.addEventListener("scroll", scheduleSync, { passive: true });
+		window.addEventListener("resize", scheduleSync);
+		window.addEventListener("load", scheduleSync);
+		document.addEventListener("astro:before-swap", () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener("scroll", scheduleSync);
+			window.removeEventListener("resize", scheduleSync);
+			window.removeEventListener("load", scheduleSync);
+			document.documentElement.style.removeProperty("--footer-frame-top");
+		}, { once: true });
+	}
+</script>
 
 <style>
 	.footer-logo :global(svg) {

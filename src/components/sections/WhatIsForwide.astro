@@ -72,13 +72,6 @@ const {
 					<slot name="title">{title}</slot>
 				</h2>
 			</div>
-
-			<p
-				class="max-w-[27.125rem] paragraph text-description-foreground lg:shrink-0"
-				data-what-reveal-text
-			>
-				<slot name="intro">{intro}</slot>
-			</p>
 		</div>
 
 		<div class="grid gap-1 lg:grid-cols-3 lg:gap-0">
@@ -86,8 +79,8 @@ const {
 				pillars.map((pillar, index) => (
 					<article
 						class:list={[
-							"flex flex-col border border-foreground pb-6",
-							index > 0 && "lg:border-l-0",
+							"flex flex-col border-y border-foreground pb-6",
+							index > 0 && "lg:border-l",
 						]}
 						data-what-reveal-card
 					>

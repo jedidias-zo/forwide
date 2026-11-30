@@ -373,7 +373,11 @@
 		z-index: 60;
 		width: 1px;
 		height: 100dvh;
-		background: var(--frame-line);
+		background: linear-gradient(to bottom,
+			var(--frame-line) 0,
+			var(--frame-line) var(--footer-frame-top, 100dvh),
+			var(--foreground) var(--footer-frame-top, 100dvh),
+			var(--foreground) 100%);
 		content: "";
 		pointer-events: none;
 	}

@@ -6,7 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1] / "dist"
 PAIRS = {
     "/": ("/en/", "WE CREATE TECHNOLOGY.", "CREAMOS TECNOLOGÍA."),
-    "/vision": ("/en/vision", "What is Forwide?", "¿Qué es Forwide?"),
+    "/vision": ("/en/vision", "ONE TECHNOLOGICAL VISION, MULTIPLE POSSIBILITIES.", "UNA VISIÓN TECNOLÓGICA, MÚLTIPLES POSIBILIDADES."),
     "/productos/livecook": ("/en/products/livecook", "Discover LiveCook", "Conocer LiveCook"),
     "/contactanos": ("/en/contact", "General support", "Soporte general"),
     "/aviso-legal": ("/en/legal-notice", "Legal notice", "Aviso legal"),

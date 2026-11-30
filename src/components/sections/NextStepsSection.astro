@@ -63,10 +63,10 @@ const {
 			></div>
 
 			<div
-				class="relative z-10 flex flex-col justify-start gap-[clamp(1.25rem,5vw,2rem)] pl-[calc(var(--frame-inset)+1rem)] pr-[calc(var(--frame-inset)+1rem)] pb-12 pt-[clamp(3.75rem,13vw,5rem)] opacity-0 lg:grid lg:grid-cols-[18rem_1fr] lg:content-start lg:items-start lg:gap-[6rem] lg:pl-[calc(var(--frame-inset)+1.5rem)] lg:pr-[calc(var(--frame-inset)+1.5rem)] lg:pb-16 lg:pt-[clamp(5rem,9vw,7rem)]"
+				class="relative z-10 flex min-h-[50svh] flex-col justify-center pl-[calc(var(--frame-inset)+1rem)] pr-[calc(var(--frame-inset)+1rem)] py-[clamp(2.5rem,5vw,4.5rem)] opacity-0 lg:pl-[calc(var(--frame-inset)+1.5rem)] lg:pr-[calc(var(--frame-inset)+1.5rem)]"
 				data-next-steps-hero-content
 			>
-				<div class="max-w-[70rem] uppercase lg:col-start-2">
+				<div class="w-full min-w-0 uppercase">
 					<p class="eyebrow mb-[clamp(1.15rem,4vw,1.75rem)] lg:mb-[clamp(2rem,4vw,3rem)]" data-next-reveal-text>
 						<slot name="kicker">{kicker}</slot>
 					</p>
@@ -78,7 +78,7 @@ const {
 						<slot name="headline">{headline}</slot>
 					</h2>
 					{Astro.slots.has("description") && (
-						<p class="paragraph mt-8 max-w-[55rem] normal-case text-white" data-next-reveal-text>
+						<p class="paragraph mt-[clamp(2rem,4vw,3.5rem)] max-w-[65rem] normal-case text-white" data-next-reveal-text>
 							<slot name="description" />
 						</p>
 					)}
