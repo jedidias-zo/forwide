@@ -1,5 +1,6 @@
 ---
 import EditableImage from "../../components/ui/EditableImage.astro";
+import livecookLogo from "../../assets/livecook-navbar.svg";
 import editableImage0 from "../../assets/vision/full-width.png";
 import editableImage1 from "../../assets/livecook-product-page/livecook-hero-phone.png";
 import editableImage2 from "../../assets/livecook-product-page/section_layers/asset-05.png";
@@ -33,7 +34,7 @@ formatos tradicionales de aprendizaje." english="With LiveCook, Forwide enters t
 		<BilingualText slot="products-body" preserveLineBreaks={false} spanish="Cada plataforma de Forwide cuenta con una
 identidad independiente, una audiencia
 específica y una propuesta de valor diferenciada, respaldadas por una arquitectura tecnológica común." english="Each Forwide platform has its own identity, target audience, and distinct value proposition, supported by a shared technological architecture." />
-		<BilingualText slot="label" spanish="[ LiveCook ]" english="[ LiveCook ]" />
+		<EditableImage slot="logo" src={livecookLogo} spanishAlt="LiveCook" englishAlt="LiveCook" class="h-auto w-[clamp(11rem,16vw,15rem)]" loading="lazy" />
 		<BilingualText slot="title" preserveLineBreaks={false} spanish="La gastronomía sin fronteras. En tiempo real." english="CULINARY EXPERIENCES WITHOUT BORDERS. IN REAL TIME." />
 		<BilingualText slot="body" preserveLineBreaks={false} spanish="LiveCook transforma la manera de aprender y compartir la gastronomía. Una plataforma interactiva que conecta a profesionales y apasionados de la cocina con personas de todo el mundo." english="LiveCook transforms the way people learn and share the art of cooking. An interactive platform that connects culinary professionals and cooking enthusiasts with people around the world." />
 		<BilingualText slot="experience" preserveLineBreaks={false} spanish="Participa en clases en directo, cocina junto a chefs, resuelve tus dudas al instante y descubre nuevas culturas culinarias desde tu propia cocina." english="Join live classes, cook alongside chefs, get your questions answered instantly, and discover new culinary cultures from your own kitchen." />

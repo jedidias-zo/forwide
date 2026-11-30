@@ -2,8 +2,7 @@
 import { createTranslator, getLocale } from "../../i18n";
 import type { ImageMetadata } from "astro";
 import CtaButton from "../ui/CtaButton.astro";
-import LottieLogo from "../ui/LottieLogo.astro";
-import livecookIcon from "../../assets/livecook-product-page/livecook-icon.png";
+import livecookLogo from "../../assets/livecook-navbar.svg";
 import phoneImage from "../../assets/livecook-product-page/livecook-hero-phone.png";
 import waves from "../../assets/livecook-product-page/waves-hero.svg";
 
@@ -38,13 +37,12 @@ const {
 	<div class="border-x border-foreground">
 
 		<div class="grid items-end gap-[clamp(2.5rem,5vw,5rem)] px-[clamp(1rem,1.25vw,1.25rem)] pt-[clamp(3rem,6vw,6rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-			<figure class="relative isolate order-2 mx-auto w-full max-w-[33rem] self-end overflow-hidden pl-[3%] pr-[24%] pt-6 lg:order-1" data-reveal-scroll-fade>
-				<LottieLogo fallback={livecookIcon} class="relative z-10 mx-auto mb-8 w-[clamp(4.5rem,7vw,7rem)]" />
+			<figure class="relative isolate order-2 mx-auto w-full max-w-[38rem] self-end overflow-hidden pl-[3%] pr-[12%] pt-6 lg:order-1" data-reveal-scroll-fade>
 				<img
 					src={waves.src}
 					alt=""
 					aria-hidden="true"
-					class="livecook-waves pointer-events-none absolute right-0 top-0 -z-10 h-[82%] w-[90%] max-w-none object-fill opacity-70"
+					class="livecook-waves pointer-events-none absolute -right-[8%] top-0 -z-10 h-full w-[115%] max-w-none object-fill opacity-70"
 					data-livecook-waves
 					loading="lazy"
 				/>
@@ -62,7 +60,7 @@ const {
 			<div class="relative z-10 order-1 min-w-0 max-w-[40rem] lg:order-2 lg:pb-[clamp(3rem,6vw,6rem)]" data-reveal-scroll-fade>
 
 				<div class="space-y-5">
-					<p class="eyebrow"><slot name="label">[ LiveCook ]</slot></p>
+					<slot name="logo"><img src={livecookLogo.src} width={177} height={36} alt="LiveCook" class="h-auto w-[clamp(11rem,16vw,15rem)]" loading="lazy" /></slot>
 					<h3 id="livecook-showcase-title" class="heading-h3"><slot name="title">{title}</slot></h3>
 					<p class="paragraph"><slot name="body">{body}</slot></p>
 					<p class="paragraph"><slot name="experience" /></p>
