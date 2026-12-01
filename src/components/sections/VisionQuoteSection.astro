@@ -1,0 +1,12 @@
+---
+import { getLocale } from "../../i18n";
+const english = getLocale(Astro.url.pathname) === "en";
+---
+
+<section class="bg-surface-light px-[var(--frame-inset)] text-foreground" aria-label={english ? "Our perspective" : "Nuestra perspectiva"}>
+	<div class="border-t border-foreground px-[clamp(1rem,3vw,3rem)] py-[clamp(4rem,8vw,8rem)]">
+		<blockquote class="mx-auto max-w-[60rem] text-center text-[clamp(1.5rem,3vw,3rem)] font-normal leading-[1.2] tracking-normal" data-reveal-scroll-fade>
+			<p><slot /></p>
+		</blockquote>
+	</div>
+</section>

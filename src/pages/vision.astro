@@ -16,6 +16,7 @@ import editableImage02 from "../assets/sections/what-is-forwide/product-base.png
 import editableImage1 from "../assets/sections/what-is-forwide/system-base.png";
 import editableImage2 from "../assets/sections/what-is-forwide/base-scale.png";
 import WhatIsForwide from '../components/sections/WhatIsForwide.astro';
+import VisionQuoteSection from "../components/sections/VisionQuoteSection.astro";
 ---
 
 <BaseLayout title={t("Vision | Forwide")} headerHomeVariant="logo">
@@ -44,7 +45,6 @@ Our mission is to identify real needs and transform them into digital solutions 
 		<EditableImage slot="image-3" src={editableImage7} spanishAlt="" englishAlt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" data-visible-reveal-fade />
 	</VisionVisibleSection>
 	<WhatIsForwide>
-		<BilingualText slot="eyebrow" spanish="[ Qué es Forwide ]" english="[ What is Forwide ]" />
 		<BilingualText slot="title" spanish="UNA VISIÓN TECNOLÓGICA, MÚLTIPLES POSIBILIDADES." english="ONE TECHNOLOGICAL VISION, MULTIPLE POSSIBILITIES." />
 		<BilingualText slot="pillar-0-index" spanish="001" english="001" />
 		<BilingualText slot="pillar-1-index" spanish="002" english="002" />
@@ -59,4 +59,7 @@ Our mission is to identify real needs and transform them into digital solutions 
 		<EditableImage slot="image-0-1" src={editableImage1} spanishAlt="" englishAlt="" class="h-full w-full object-cover object-center" loading="lazy" decoding="async" />
 		<EditableImage slot="image-0-2" src={editableImage2} spanishAlt="" englishAlt="" class="h-full w-full object-cover object-center" loading="lazy" decoding="async" />
 	</WhatIsForwide>
+	<VisionQuoteSection>
+		<BilingualText preserveLineBreaks={false} spanish="Lo que creamos cobra vida cuando alguien encuentra en ello una forma de hacer posible lo que antes solo imaginaba." english="What we create comes to life when someone finds in it a way to make possible what they once could only imagine." />
+	</VisionQuoteSection>
 </BaseLayout>
